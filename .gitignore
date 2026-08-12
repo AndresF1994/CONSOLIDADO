@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+data/output/
+reportes/
+reportes_csv/
+reportes_csv_debug/
+reportes_csv_debug2/
+reportes_csv_debug3/
+reportes_csv_fix_curso/
+reportes_csv_fix_curso_v2/
+reportes_csv_fix_curso_v3/
+reportes_csv_multi_pdf_check/
+reportes_csv_separado/

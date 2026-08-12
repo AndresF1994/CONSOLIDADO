@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Academic Consolidator</title>
+    <link rel="stylesheet" href="/assets/app.css?v=20260812c" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Analisis academico auditable</p>
+          <h1>Consolida archivos, ejecuta el analisis y descarga el reporte sin salir del navegador.</h1>
+          <p class="hero-text">
+            Esta interfaz usa la misma logica del backend para CSV y Excel, conserva decimales exactos y reporta
+            ambiguedades sin inventar equivalencias.
+          </p>
+          <div class="hero-actions">
+            <a class="hero-link" href="#upload-panel">Cargar archivos</a>
+            <a class="hero-link subtle" href="#path-panel">Usar carpeta existente</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="stat-card">
+            <span class="stat-label">Modos</span>
+            <strong>Subida directa + carpeta local</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Salida</span>
+            <strong>Excel descargable y resumen auditable</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Reglas</span>
+            <strong>Sin redondeos, con umbrales exactos</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel note-panel">
+          <div>
+            <h2>Reglas activas</h2>
+            <p>El sistema expone los umbrales reales configurados por el dominio. Asi evitamos divergencias entre UI y backend.</p>
+          </div>
+          <div id="thresholds" class="threshold-grid">
+            <p class="empty-state">Cargando reglas...</p>
+          </div>
+        </section>
+
+        <section id="upload-panel" class="panel action-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Subir archivos</h2>
+              <p>Carga uno o varios archivos CSV, XLSX, XLS o PDF. Los PDFs se registran, pero su extraccion automatizada sigue separada.</p>
+            </div>
+            <span class="pill">Flujo recomendado</span>
+          </div>
+          <form id="upload-form" class="stack-form">
+            <label class="field">
+              <span>Nombre del reporte</span>
+              <input type="text" name="report_name" placeholder="reporte_primer_periodo" />
+            </label>
+            <label class="dropzone" for="upload-files">
+              <input id="upload-files" type="file" name="files" multiple />
+              <strong>Arrastra tus archivos aqui</strong>
+              <span>o haz clic para seleccionar varios archivos</span>
+              <small>Analisis directo disponible para CSV, XLSX y XLS. Los PDFs quedan registrados, pero no se analizan en este flujo.</small>
+              <small id="upload-selection">No hay archivos seleccionados.</small>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Ejecutar analisis</button>
+              <span class="inline-hint">El reporte se genera en el almacenamiento local del servidor web.</span>
+            </div>
+          </form>
+        </section>
+
+        <section id="path-panel" class="panel action-panel alt">
+          <div class="panel-heading">
+            <div>
+              <h2>Analizar carpeta existente</h2>
+              <p>Usa una carpeta ya disponible en el equipo, por ejemplo `datos`, `PRIMER_PERIODO` o una nueva ruta de trabajo.</p>
+            </div>
+            <span class="pill subdued">Modo avanzado</span>
+          </div>
+          <form id="path-form" class="stack-form">
+            <label class="field">
+              <span>Ruta de entrada</span>
+              <input type="text" name="input_dir" placeholder="C:\\Users\\Personal\\Desktop\\CONSOLIDADO\\datos" required />
+            </label>
+            <label class="field">
+              <span>Nombre del reporte</span>
+              <input type="text" name="report_name" placeholder="reporte_desde_carpeta" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Procesar carpeta</button>
+              <span class="inline-hint">La descarga quedara asociada a una corrida web con identificador unico.</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Resultado de la corrida</h2>
+              <p>Cuando ejecutes una corrida, aqui veras el resumen, incidencias y enlace de descarga.</p>
+            </div>
+            <div class="panel-actions">
+              <button id="cleanup-runs-button" type="button" class="ghost-button danger">Limpiar corridas guardadas</button>
+              <div id="status-badge" class="status-badge idle">En espera</div>
+            </div>
+          </div>
+          <div id="results" class="results-body">
+            <div class="empty-state large">
+              <strong>Todo listo para comenzar.</strong>
+              <span>Ejecuta una corrida para ver metricas, resumen e incidencias.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/app.js?v=20260812c"></script>
+  </body>
+</html>

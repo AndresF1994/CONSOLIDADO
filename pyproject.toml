@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "academic-consolidator"
+version = "0.2.0"
+description = "Analisis de consolidados academicos con base reutilizable para CLI y API web."
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2.0,<3.0.0",
+  "openpyxl>=3.1.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+pdf = ["pdfplumber>=0.11.0,<1.0.0"]
+web = [
+  "fastapi>=0.116.0,<1.0.0",
+  "uvicorn>=0.35.0,<1.0.0",
+  "python-multipart>=0.0.20,<1.0.0",
+]
+
+[project.scripts]
+academic-consolidator = "academic_consolidator.interfaces.cli.main:main"
+academic-consolidator-pdf = "pdf_csv_consolidator.cli:main"
+academic-consolidator-api = "academic_consolidator.interfaces.web.app:main"
+
+[tool.setuptools.packages.find]
+include = ["academic_consolidator*", "pdf_csv_consolidator*"]
